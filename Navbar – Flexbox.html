@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Navbar – Flexbox</title>
+    <style>
+      :root {
+        --bg: #f3f5f9;
+        --surface: #ffffff;
+        --text: #172033;
+        --muted: #687386;
+        --accent: #3767e8;
+        --chip: #e9edf4;
+        --chip-hover: #dfe5ef;
+        --line: #e3e8f0;
+        --shadow: 0 8px 24px rgba(27, 39, 61, 0.06);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #111827;
+          --surface: #1b2535;
+          --text: #e4e6eb;
+          --muted: #a7b2c5;
+          --accent: #7da2ff;
+          --chip: #273449;
+          --chip-hover: #34445c;
+          --line: #2b394e;
+          --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #111827;
+        --surface: #1b2535;
+        --text: #e4e6eb;
+        --muted: #a7b2c5;
+        --accent: #7da2ff;
+        --chip: #273449;
+        --chip-hover: #34445c;
+        --line: #2b394e;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-image: radial-gradient(
+          ellipse at 50% 0,
+          rgba(55, 103, 232, 0.06),
+          transparent 42rem
+        );
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ---------- NAVBAR: parent flex, 3 children, space-between ---------- */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 10;
+      }
+
+      /* child 1: img + input */
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-left img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .nav-left input {
+        height: 40px;
+        width: 220px;
+        padding: 0 16px;
+        border: none;
+        outline: none;
+        border-radius: 20px;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 15px;
+      }
+      .nav-left input::placeholder {
+        color: var(--muted);
+      }
+      .nav-left input:focus-visible {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      /* child 2: 5 list items with icons */
+      .nav-center ul {
+        display: flex;
+        gap: 6px;
+      }
+      .nav-center li a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        width: 96px;
+        height: 52px;
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        transition:
+          color 160ms ease,
+          background-color 160ms ease;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-center li a:hover {
+        background: var(--bg);
+      }
+      .nav-center li a.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+        border-radius: 10px 10px 0 0;
+      }
+      .nav-center li a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* child 3: 4 round light-gray buttons */
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-right button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: var(--chip);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .nav-right button:hover {
+        background: var(--chip-hover);
+      }
+      .nav-right button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Page body ---------- */
+      .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 32px 16px;
+      }
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .card h2 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* ---------- MAIN: flex parent, 3 children, wrap + grow/shrink ---------- */
+      .layout {
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px;
+        width: 100%;
+      }
+      .sidebar-left {
+        flex: 1 1 220px;
+        max-width: 320px;
+        min-width: 200px;
+      }
+      .feed {
+        flex: 2 1 420px;
+        min-width: 0;
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .sidebar-right {
+        flex: 1 1 220px;
+        max-width: 320px;
+        min-width: 200px;
+        position: sticky;
+        top: 88px;
+      }
+      .rail-card {
+        padding: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .rail-card + .rail-card {
+        margin-top: 16px;
+      }
+      .rail-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .rail-heading a {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .contact {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 4px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .contact:hover {
+        background: var(--bg);
+      }
+      .contact-avatar {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 50%;
+        background: var(--avatar-color, var(--chip));
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .contact-avatar::after {
+        width: 9px;
+        height: 9px;
+        margin: 26px 0 0 26px;
+        border: 2px solid var(--surface);
+        border-radius: 50%;
+        background: #27ae60;
+        content: "";
+        grid-area: 1 / 1;
+      }
+      .contact-avatar span {
+        grid-area: 1 / 1;
+      }
+      .rail-note {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      /* child 1: vertical menu */
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .menu a:hover {
+        background: var(--chip);
+      }
+      .menu a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .menu img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .menu .ico {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        color: var(--accent);
+      }
+      .menu .ico svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      /* child 2: composer */
+      .composer {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .composer-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .composer-input {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 40px;
+        padding: 0 16px;
+        border: none;
+        outline: none;
+        border-radius: 20px;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 16px;
+      }
+      .composer-input::placeholder {
+        color: var(--muted);
+      }
+      .composer-input:focus-visible {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+      .composer-actions {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .composer-actions button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .composer-actions button:hover {
+        background: var(--bg);
+      }
+      .composer-actions button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Stories ---------- */
+      .stories {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+      }
+      .stories::-webkit-scrollbar {
+        display: none;
+      }
+      .story {
+        flex: 0 0 112px;
+        height: 190px;
+        display: flex;
+        flex-direction: column;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        font: inherit;
+        color: #fff;
+        cursor: pointer;
+      }
+      .story:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .story-create {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+      .story-photo {
+        flex: 1;
+        background: var(--chip);
+      }
+      .story-plus {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        width: 34px;
+        height: 34px;
+        margin-top: -18px;
+        border: 3px solid var(--surface);
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .story-create .story-label {
+        padding: 6px 8px 12px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .story-friend {
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 10px;
+        text-decoration: none;
+      }
+      .story-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        background: #fff;
+        color: #1c1e21;
+        font-weight: 700;
+      }
+      .story-friend .story-label {
+        font-size: 13px;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      }
+      .s1 {
+        background: linear-gradient(160deg, #7b2ff7, #2d1b69);
+      }
+      .s2 {
+        background: linear-gradient(160deg, #f5576c, #8e1c3a);
+      }
+      .s3 {
+        background: linear-gradient(160deg, #11998e, #0b4f52);
+      }
+      .s4 {
+        background: linear-gradient(160deg, #f7971e, #a2520a);
+      }
+
+      /* ---------- Post ---------- */
+      .post {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .post-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+      }
+      .post-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .post-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .post-name {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .post-meta {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .post-tools {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .post-tools button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .post-tools button:hover {
+        background: var(--bg);
+      }
+      .post-tools button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .post-text {
+        padding: 0 16px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .post-media {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* ---------- Nav badges ---------- */
+      .has-badge {
+        position: relative;
+      }
+      .badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border: 2px solid var(--surface);
+        border-radius: 10px;
+        background: #e41e3f;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      /* ---------- Posts list, shimmer, pagination ---------- */
+      .posts {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        scroll-margin-top: 90px;
+      }
+
+      .skeleton {
+        gap: 14px;
+        padding-bottom: 12px;
+      }
+      .sk {
+        background: linear-gradient(
+          90deg,
+          var(--chip) 25%,
+          var(--bg) 50%,
+          var(--chip) 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.4s linear infinite;
+        border-radius: 6px;
+      }
+      .sk-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .sk-line {
+        height: 12px;
+      }
+      .sk-line.w40 {
+        width: 40%;
+      }
+      .sk-line.w60 {
+        width: 60%;
+      }
+      .sk-line.w80 {
+        width: 80%;
+      }
+      .sk-text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0 16px;
+      }
+      .sk-media {
+        height: 220px;
+        border-radius: 0;
+      }
+      @keyframes shimmer {
+        from {
+          background-position: 200% 0;
+        }
+        to {
+          background-position: -200% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sk {
+          animation: none;
+        }
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px 0 16px;
+      }
+      .pagination button {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pagination button:hover:not(:disabled) {
+        background: var(--chip);
+      }
+      .pagination button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .pagination button[aria-current="page"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .pagination button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1100px) {
+        .nav-center li a {
+          width: 72px;
+        }
+        .nav-left input {
+          width: 160px;
+        }
+      }
+      @media (max-width: 860px) {
+        .navbar {
+          flex-wrap: wrap;
+        }
+        .nav-center {
+          order: 3;
+          width: 100%;
+        }
+        .nav-center ul {
+          justify-content: space-between;
+        }
+        .nav-center li {
+          flex: 1;
+        }
+        .nav-center li a {
+          width: 100%;
+        }
+      }
+      @media (max-width: 1100px) {
+        .sidebar-right {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .navbar {
+          padding-inline: 12px;
+        }
+        .nav-right {
+          gap: 4px;
+        }
+        .nav-right button {
+          width: 36px;
+          height: 36px;
+        }
+        .nav-left input {
+          width: 120px;
+        }
+        .content,
+        .layout {
+          padding-inline: 12px;
+        }
+        .layout {
+          gap: 12px;
+        }
+        .composer-actions button {
+          width: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <!-- Child 1 -->
+      <div class="nav-left">
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231877f2'/%3E%3Ctext x='20' y='27' font-size='22' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3Ef%3C/text%3E%3C/svg%3E"
+          alt="Profile logo"
+        />
+        <input type="search" placeholder="Search" aria-label="Search" />
+      </div>
+
+      <!-- Child 2 -->
+      <nav class="nav-center" aria-label="Main">
+        <ul>
+          <li>
+            <a href="#home" class="active" aria-current="page">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 11l9-8 9 8" />
+                <path d="M5 10v10h5v-6h4v6h5V10" />
+              </svg>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#reels">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="M3 9h18M9 3l3 6M15 3l3 6" />
+                <path d="M10 13l5 3-5 3z" />
+              </svg>
+              Reels
+            </a>
+          </li>
+          <li>
+            <a href="#friends">
+              <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M17 14c2.8 0 4.5 2 4.5 5" />
+              </svg>
+              Friends
+            </a>
+          </li>
+          <li>
+            <a href="#marketplace">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 9l1.5-5h15L21 9" />
+                <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
+                <path d="M5 12v8h14v-8" />
+                <path d="M10 20v-5h4v5" />
+              </svg>
+              Marketplace
+            </a>
+          </li>
+          <li>
+            <a href="#groups">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="3" />
+                <circle cx="5" cy="10" r="2.2" />
+                <circle cx="19" cy="10" r="2.2" />
+                <path d="M6.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" />
+                <path
+                  d="M1.5 18c0-2.2 1.5-3.7 3.5-3.7M22.5 18c0-2.2-1.5-3.7-3.5-3.7"
+                />
+              </svg>
+              Groups
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Child 3 -->
+      <div class="nav-right">
+        <button type="button" aria-label="Menu">
+          <svg viewBox="0 0 24 24">
+            <circle cx="5" cy="5" r="1.4" />
+            <circle cx="12" cy="5" r="1.4" />
+            <circle cx="19" cy="5" r="1.4" />
+            <circle cx="5" cy="12" r="1.4" />
+            <circle cx="12" cy="12" r="1.4" />
+            <circle cx="19" cy="12" r="1.4" />
+            <circle cx="5" cy="19" r="1.4" />
+            <circle cx="12" cy="19" r="1.4" />
+            <circle cx="19" cy="19" r="1.4" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Messages, 3 unread" class="has-badge">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1121 11.5z"
+            />
+          </svg>
+          <span class="badge">3</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Notifications, 12 unread"
+          class="has-badge"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" />
+            <path d="M10 20a2 2 0 004 0" />
+          </svg>
+          <span class="badge">12</span>
+        </button>
+        <button type="button" aria-label="Account">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Child 1: left menu (flex column) -->
+      <aside class="sidebar-left" aria-label="Shortcuts">
+        <nav class="menu">
+          <a href="#profile">
+            <img
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23c4c7cc'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23fff'/%3E%3Cpath d='M6 40c0-9 6-14 14-14s14 5 14 14z' fill='%23fff'/%3E%3C/svg%3E"
+              alt=""
+            />
+            Alex Morgan
+          </a>
+          <a href="#ai"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"
+                />
+                <path
+                  d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"
+                /></svg></span
+            >AI</a
+          >
+          <a href="#friends"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M17 14c2.8 0 4.5 2 4.5 5" /></svg></span
+            >Friends</a
+          >
+          <a href="#memories"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" /></svg></span
+            >Memories</a
+          >
+          <a href="#saved"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path d="M6 3h12v18l-6-4-6 4z" /></svg></span
+            >Saved</a
+          >
+          <a href="#groups"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="3" />
+                <circle cx="5" cy="10" r="2.2" />
+                <circle cx="19" cy="10" r="2.2" />
+                <path
+                  d="M6.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"
+                /></svg></span
+            >Groups</a
+          >
+          <a href="#reels"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="M3 9h18M9 3l3 6M15 3l3 6" />
+                <path d="M10 13l5 3-5 3z" /></svg></span
+            >Reels</a
+          >
+          <a href="#marketplace"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path d="M3 9l1.5-5h15L21 9" />
+                <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
+                <path d="M5 12v8h14v-8" /></svg></span
+            >Marketplace</a
+          >
+          <a href="#feeds"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="7" rx="2" />
+                <rect x="3" y="13" width="18" height="7" rx="2" /></svg></span
+            >Feeds</a
+          >
+          <a href="#events"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="3" />
+                <path d="M3 10h18M8 3v4M16 3v4" /></svg></span
+            >Events</a
+          >
+          <a href="#pages"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path d="M5 21V4h11l-1.5 4L16 12H5" /></svg></span
+            >Pages</a
+          >
+          <a href="#fundraisers"
+            ><span class="ico"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15.4 12 20 12 20z"
+                /></svg></span
+            >Fundraisers</a
+          >
+        </nav>
+      </aside>
+
+      <!-- Child 2: feed with composer -->
+      <section class="feed" aria-label="Feed">
+        <div class="composer">
+          <img
+            class="composer-avatar"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23c4c7cc'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23fff'/%3E%3Cpath d='M6 40c0-9 6-14 14-14s14 5 14 14z' fill='%23fff'/%3E%3C/svg%3E"
+            alt="Your profile picture"
+          />
+          <input
+            class="composer-input"
+            type="text"
+            placeholder="What's on your mind, Alex?"
+            aria-label="Create a post"
+          />
+          <div class="composer-actions">
+            <button type="button" aria-label="Live video" title="Live video">
+              🎥
+            </button>
+            <button type="button" aria-label="Photo/video" title="Photo/video">
+              🖼️
+            </button>
+            <button
+              type="button"
+              aria-label="Feeling/activity"
+              title="Feeling/activity"
+            >
+              😊
+            </button>
+          </div>
+        </div>
+
+        <!-- Stories card -->
+        <div class="stories" aria-label="Stories">
+          <button type="button" class="story story-create">
+            <span class="story-photo"></span>
+            <span class="story-plus">+</span>
+            <span class="story-label">Create story</span>
+          </button>
+          <a href="#story-priya" class="story story-friend s1"
+            ><span class="story-avatar">P</span
+            ><span class="story-label">Priya Sharma</span></a
+          >
+          <a href="#story-rohan" class="story story-friend s2"
+            ><span class="story-avatar">R</span
+            ><span class="story-label">Rohan Karki</span></a
+          >
+          <a href="#story-sita" class="story story-friend s3"
+            ><span class="story-avatar">S</span
+            ><span class="story-label">Sita Rai</span></a
+          >
+          <a href="#story-aman" class="story story-friend s4"
+            ><span class="story-avatar">A</span
+            ><span class="story-label">Aman Thapa</span></a
+          >
+        </div>
+
+        <!-- Posts (rendered by the script below; this first article is the template) -->
+        <div class="posts" id="posts" aria-live="polite">
+          <article class="post">
+            <div class="post-head">
+              <!-- Div 1: profile -->
+              <img
+                class="post-avatar"
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f5a3b5'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23fff'/%3E%3Cpath d='M6 40c0-9 6-14 14-14s14 5 14 14z' fill='%23fff'/%3E%3C/svg%3E"
+                alt="Priya Sharma"
+              />
+              <!-- Div 2: two tags in a column -->
+              <div class="post-info">
+                <h3 class="post-name">Priya Sharma</h3>
+                <span class="post-meta">2h · 🎵 Perfect – Ed Sheeran</span>
+              </div>
+              <!-- Div 3: more + close -->
+              <div class="post-tools">
+                <button type="button" aria-label="More options">•••</button>
+                <button type="button" aria-label="Hide post">✕</button>
+              </div>
+            </div>
+            <p class="post-text">
+              Sunrise hike with the best crew. Cold hands, warm hearts, and a
+              view worth every step. 🏔️
+            </p>
+            <img
+              class="post-media"
+              alt="Sunrise over mountain ridges"
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'%3E%3Crect width='600' height='360' fill='%23fbd5a5'/%3E%3Crect y='200' width='600' height='160' fill='%23f6b26b'/%3E%3Ccircle cx='430' cy='170' r='60' fill='%23ffe9a8'/%3E%3Cpolygon points='0,360 0,230 120,130 230,240 330,150 450,260 600,180 600,360' fill='%236a4c93'/%3E%3Cpolygon points='0,360 0,290 140,220 260,300 380,230 500,310 600,260 600,360' fill='%232d1b69'/%3E%3C/svg%3E"
+            />
+            <!-- Prefer a video? Replace the img above with:
+           <video class="post-media" src="your-video.mp4" controls></video> -->
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+      </section>
+
+      <!-- Child 3: contacts and helpful links -->
+      <aside class="sidebar-right" aria-label="Contacts and highlights">
+        <section class="rail-card" aria-labelledby="contacts-heading">
+          <div class="rail-heading">
+            <h2 id="contacts-heading">Contacts</h2>
+            <a href="#contacts">See all</a>
+          </div>
+          <nav class="contact-list" aria-label="Online contacts">
+            <a class="contact" href="#contact-priya">
+              <span class="contact-avatar" style="--avatar-color: #bf6d91"><span>PS</span></span>
+              Priya Sharma
+            </a>
+            <a class="contact" href="#contact-rohan">
+              <span class="contact-avatar" style="--avatar-color: #647fd0"><span>RK</span></span>
+              Rohan Karki
+            </a>
+            <a class="contact" href="#contact-sita">
+              <span class="contact-avatar" style="--avatar-color: #4c9a70"><span>SR</span></span>
+              Sita Rai
+            </a>
+            <a class="contact" href="#contact-aman">
+              <span class="contact-avatar" style="--avatar-color: #bb7845"><span>AT</span></span>
+              Aman Thapa
+            </a>
+          </nav>
+        </section>
+        <section class="rail-card" aria-labelledby="highlights-heading">
+          <div class="rail-heading">
+            <h2 id="highlights-heading">A little reminder</h2>
+          </div>
+          <p class="rail-note">
+            Take a moment to catch up with the people and updates that matter to you.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      (function () {
+        var PER_PAGE = 2,
+          LOAD_MS = 900;
+        var list = document.getElementById("posts");
+        var pager = document.getElementById("pagination");
+        var template = list.querySelector(".post");
+        list.removeChild(template);
+
+        var posts = [
+          {
+            name: "Priya Sharma",
+            meta: "2h · 🎵 Perfect – Ed Sheeran",
+            text: "Sunrise hike with the best crew. Cold hands, warm hearts, and a view worth every step. 🏔️",
+            av: "#f5a3b5",
+            alt: "Sunrise over mountain ridges",
+            c: ["#fbd5a5", "#f6b26b", "#6a4c93", "#2d1b69", "#ffe9a8"],
+          },
+          {
+            name: "Rohan Karki",
+            meta: "5h · 🎵 Blinding Lights – The Weeknd",
+            text: "Night ride across the valley. Empty roads, loud playlist, no plans until morning.",
+            av: "#9db4f5",
+            alt: "Purple dusk over dark hills",
+            c: ["#1b1f4b", "#e0457b", "#4a2c7a", "#12123a", "#ffb3d1"],
+          },
+          {
+            name: "Sita Rai",
+            meta: "8h · 🎵 Yellow – Coldplay",
+            text: "Tea garden at first light. Mist on the hills and a fresh cup in hand. 🍵",
+            av: "#a8e0a0",
+            alt: "Green hills in morning light",
+            c: ["#d4f0d0", "#8fd18a", "#3f9b5a", "#1f6b3a", "#fff6b0"],
+          },
+          {
+            name: "Aman Thapa",
+            meta: "1d · 🎵 Shape of You – Ed Sheeran",
+            text: "Sunday match done. We lost 3–2 but the stories afterwards were worth it. ⚽",
+            av: "#8fd6d0",
+            alt: "Teal hills under a pale sky",
+            c: ["#bfe9f0", "#5fc4b8", "#2a8f8a", "#14605f", "#ffffff"],
+          },
+          {
+            name: "Maya Gurung",
+            meta: "1d · 🎵 Counting Stars – OneRepublic",
+            text: "Camped out on the ridge and counted shooting stars until we fell asleep. ✨",
+            av: "#c2b0f0",
+            alt: "Night sky above a mountain ridge",
+            c: ["#0b1033", "#1d2a6b", "#2b3a8f", "#0e1544", "#f5f5dc"],
+          },
+          {
+            name: "Dev Shrestha",
+            meta: "2d · 🎵 Viva La Vida – Coldplay",
+            text: "Rooftop dinner with the whole family. Good food, louder laughs. 🍽️",
+            av: "#f7c08f",
+            alt: "Orange sunset over rooftops",
+            c: ["#ffd9b0", "#ff9a56", "#c8562b", "#7a2a12", "#fff0c2"],
+          },
+        ];
+        var pages = Math.ceil(posts.length / PER_PAGE);
+        var page = 1,
+          timer;
+
+        function uri(svg) {
+          return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        }
+        function avatar(fill) {
+          return uri(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='" +
+              fill +
+              "'/><circle cx='20' cy='15' r='7' fill='#fff'/><path d='M6 40c0-9 6-14 14-14s14 5 14 14z' fill='#fff'/></svg>",
+          );
+        }
+        function scene(c) {
+          return uri(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'>" +
+              "<rect width='600' height='360' fill='" +
+              c[0] +
+              "'/>" +
+              "<rect y='200' width='600' height='160' fill='" +
+              c[1] +
+              "'/>" +
+              "<circle cx='430' cy='170' r='60' fill='" +
+              c[4] +
+              "'/>" +
+              "<polygon points='0,360 0,230 120,130 230,240 330,150 450,260 600,180 600,360' fill='" +
+              c[2] +
+              "'/>" +
+              "<polygon points='0,360 0,290 140,220 260,300 380,230 500,310 600,260 600,360' fill='" +
+              c[3] +
+              "'/></svg>",
+          );
+        }
+
+        function card(p) {
+          var el = template.cloneNode(true);
+          var img = el.querySelector(".post-avatar");
+          img.src = avatar(p.av);
+          img.alt = p.name;
+          el.querySelector(".post-name").textContent = p.name;
+          el.querySelector(".post-meta").textContent = p.meta;
+          el.querySelector(".post-text").textContent = p.text;
+          var media = el.querySelector(".post-media");
+          media.src = scene(p.c);
+          media.alt = p.alt;
+          el.querySelector('[aria-label="Hide post"]').addEventListener(
+            "click",
+            function () {
+              el.remove();
+            },
+          );
+          return el;
+        }
+
+        var SKELETON =
+          '<article class="post skeleton" aria-hidden="true">' +
+          '<div class="post-head"><div class="sk sk-avatar"></div>' +
+          '<div class="post-info"><div class="sk sk-line w40"></div><div class="sk sk-line w60"></div></div></div>' +
+          '<div class="sk-text"><div class="sk sk-line"></div><div class="sk sk-line w80"></div></div>' +
+          '<div class="sk sk-media"></div>' +
+          "</article>";
+
+        /* Pagination: built once, then only updated so keyboard focus is kept */
+        var prev = document.createElement("button");
+        prev.type = "button";
+        prev.textContent = "‹ Prev";
+        prev.setAttribute("aria-label", "Previous page");
+        prev.addEventListener("click", function () {
+          go(page - 1);
+        });
+        pager.appendChild(prev);
+
+        var numbers = [];
+        for (var i = 1; i <= pages; i++) {
+          (function (n) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = n;
+            b.setAttribute("aria-label", "Page " + n);
+            b.addEventListener("click", function () {
+              go(n);
+            });
+            numbers.push(b);
+            pager.appendChild(b);
+          })(i);
+        }
+
+        var next = document.createElement("button");
+        next.type = "button";
+        next.textContent = "Next ›";
+        next.setAttribute("aria-label", "Next page");
+        next.addEventListener("click", function () {
+          go(page + 1);
+        });
+        pager.appendChild(next);
+
+        function updatePager() {
+          prev.disabled = page === 1;
+          next.disabled = page === pages;
+          numbers.forEach(function (b, idx) {
+            if (idx + 1 === page) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+        }
+
+        function go(n, first) {
+          if (n < 1 || n > pages) return;
+          page = n;
+          updatePager();
+          list.setAttribute("aria-busy", "true");
+          list.innerHTML = "";
+          for (var k = 0; k < PER_PAGE; k++)
+            list.insertAdjacentHTML("beforeend", SKELETON);
+          if (!first) {
+            var calm = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
+            list.scrollIntoView({
+              behavior: calm ? "auto" : "smooth",
+              block: "start",
+            });
+          }
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            list.innerHTML = "";
+            posts.slice((n - 1) * PER_PAGE, n * PER_PAGE).forEach(function (p) {
+              list.appendChild(card(p));
+            });
+            list.setAttribute("aria-busy", "false");
+          }, LOAD_MS);
+        }
+
+        go(1, true);
+      })();
+    </script>
+  </body>
+</html>
